@@ -1,6 +1,6 @@
 // every code point's class and case map against the platform's glibc C.UTF-8 (Linux dev check; the tables are the source on
 // other platforms)
-#include "../../src/chars.h"
+#include "../../include/propan2ol/chars.h"
 #include <clocale>
 #include <cstdio>
 #include <cwctype>

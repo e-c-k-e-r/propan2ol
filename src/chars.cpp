@@ -1,4 +1,4 @@
-#include "chars.h"
+#include "propan2ol/chars.h"
 #include "ctype_tables.h"
 #include "ucd_tables.h"
 #include <algorithm>

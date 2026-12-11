@@ -5,12 +5,11 @@
 
 #include <stddef.h>
 
+/* ELF: the symbols the shared library exports (its objects are built with hidden visibility). PE: the DLL's exports come from a
+ * module-definition file CMake writes from the P2O_API lines below, so the static library's objects carry no dllexport and a program or
+ * DLL that links them exports nothing of propan2ol's. */
 #if defined( _WIN32 )
-#if defined( PROPAN2OL_BUILD_SHARED )
-#define P2O_API __declspec( dllexport )
-#else
 #define P2O_API
-#endif
 #else
 #define P2O_API __attribute__( ( visibility( "default" ) ) )
 #endif

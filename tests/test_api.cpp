@@ -1,6 +1,7 @@
 // the public C++ API: errors, languages, the options, and the C ABI over it
 #include <propan2ol/propan2ol.h>
 #include <propan2ol/propan2ol_c.h>
+#include <propan2ol/chars.h>
 #include <cstdio>
 #include <cstring>
 
@@ -58,6 +59,12 @@ int main() {
 	p2o_free_lines( many, n );
 	p2o_destroy( c );
 	CHECK( !p2o_create( nullptr, "xx" ) && std::strstr( p2o_last_error(), "not available" ) );
+
+	// the character classes (glibc C.UTF-8's, from the tables on every platform; past the BMP too). glibc counts other scripts' digits
+	// as letters: digit is ASCII alone
+	using namespace propan2ol::chars;
+	CHECK( is_alpha( U'é' ) && is_upper( U'Ä' ) && is_lower( U'ß' ) && is_alpha( U'٣' ) && !is_digit( U'٣' ) && is_space( U'\u3000' ) );
+	CHECK( is_alpha( 0x10400 ) && to_lower( 0x10400 ) == 0x10428 && to_upper( U'é' ) == U'É' && is_punct( U'!' ) && !is_punct( U'a' ) );
 
 	std::printf( failures ? "FAIL\n" : "ok\n" );
 	return failures != 0;

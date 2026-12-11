@@ -2,7 +2,7 @@
 // punctuation.py) over the core, behaviour for behaviour, quirks included. Text is handled as code points; Python's \s and strip()
 // are str.isspace, which is not iswspace.
 #include "engine/engine.h"
-#include "chars.h"
+#include "propan2ol/chars.h"
 #include "text.h"
 #include <propan2ol/propan2ol.h>
 #include <algorithm>

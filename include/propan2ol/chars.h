@@ -1,6 +1,7 @@
 // Character classification with espeak-ng's behaviour on Linux: the glibc C.UTF-8 classes (the iswalpha / towlower family
 // espeak calls after setlocale( LC_CTYPE, "C.UTF-8" )) and ucd-tools' case maps, from fixed tables. The platform's wctype is
-// never used.
+// never used, so the classes are the same on every platform (Windows has no C.UTF-8 locale, and its wint_t ends at the BMP).
+// Part of the C++ API (the static library and the objects; the shared library exports the C ABI alone).
 #pragma once
 #include <cstdint>
 

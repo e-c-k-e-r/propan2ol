@@ -5,7 +5,7 @@
 #pragma once
 
 #include "types.h"
-#include "../chars.h"
+#include "propan2ol/chars.h"
 #include "../text.h"
 #include "../text_decoder.h"
 #include <cassert>
@@ -21,7 +21,7 @@
 
 namespace propan2ol {
 
-// espeak-ng's common.c helpers, over src/text.h and src/chars.h
+// espeak-ng's common.c helpers, over src/text.h and propan2ol/chars.h
 inline int utf8_in( int* c, const char* buf ) { return text::utf8_in( *c, buf, false ); }
 inline int utf8_in2( int* c, const char* buf, int backwards ) { return text::utf8_in( *c, buf, backwards != 0 ); }
 inline int utf8_out( unsigned c, char* buf ) { return text::utf8_out( c, buf ); }

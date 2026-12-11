@@ -3,7 +3,7 @@
 // stops at a NUL inside a truncated sequence, utf8_out writes a space for anything past U+10FFFF, IsSpace treats box-drawing and
 // the specials block as space. Dropped as unused on this path: Read4Bytes, StringToWord, espeak_rand / espeak_srand.
 // The C names stay (extern "C") for the vendored files that haven't been rewritten yet.
-#include "chars.h"
+#include "propan2ol/chars.h"
 #include "text.h"
 #include <cstring>
 
